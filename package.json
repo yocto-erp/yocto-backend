@@ -1,0 +1,32 @@
+{
+  "name": "yocto-backend",
+  "version": "1.0.0",
+  "description": "New yocto backend",
+  "main": "app/server.js",
+  "author": "Harmony",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "env-cmd nodemon --exec babel-node app/server.js",
+    "build": "babel app --out-dir dist",
+    "start": "env-cmd node dist/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8",
+    "mysql2": "^3.26.4",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "@babel/cli": "^8.1.5",
+    "@babel/core": "^8.1.5",
+    "@babel/node": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "nodemon": "^3.1.14",
+    "mocha": "^11.8.0",
+    "env-cmd": "^11.0.0",
+    "dotenv": "^18.0.10"
+  }
+}
