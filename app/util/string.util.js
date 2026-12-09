@@ -40,3 +40,7 @@ export const errorToTraceText = (error, includeStack = true) => {
 
   return rs.join("\n");
 };
+
+export const uuidv4 = () => {
+  return crypto.randomUUID();
+}

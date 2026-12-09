@@ -4,3 +4,9 @@ export class ApiError extends Error {
     this.errors = errors;
   }
 }
+
+export const badRequest = (code, message) => {
+  return new ApiError(message, [{
+    code, message
+  }])
+}
