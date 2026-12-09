@@ -125,6 +125,7 @@ container.add("event", createLoggerOptions("event"));
 
 export const httpLog = container.get("http");
 export const dbLog = container.get("database");
+export const appLog = container.get("app")
 
 export const httpStream = {
   write: (message) => {
