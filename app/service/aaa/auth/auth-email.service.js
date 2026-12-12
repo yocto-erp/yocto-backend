@@ -1,18 +1,14 @@
 import db from "../../../db/index.js";
 import {badRequest} from "../../../error/ApiError.js";
 import bcrypt from 'bcryptjs';
+import {generateUserToken} from "../jwt.service.js";
+import {userInformation} from "./auth.common.js";
+import {USER_INVITE_STATUS} from "../../../db/models/user/user-company.js";
 
-export const userInformation = user => {
-  return {
-    displayName: user.displayName,
-    email: user.email
-  }
-}
-
-export const emailLogin = async ({username, password}) => {
+export const emailLogin = async ({email, password}) => {
   const existed = await db.User.findOne({
     where: {
-      email: username
+      email
     }
   })
   if (!existed) {
@@ -22,8 +18,26 @@ export const emailLogin = async ({username, password}) => {
     throw badRequest('username', 'Invalid username or password')
   }
 
+  let company = null;
+  const activeCompanies = await db.UserCompany.findAll({
+    where: {
+      userId: existed.id,
+      inviteStatus: USER_INVITE_STATUS.CONFIRMED
+    },
+    include: [
+      {model: db.Company, as: 'company'}
+    ]
+  });
+  if (activeCompanies.length === 0) {
+    throw badRequest('username', 'User not belong or own any company, please contact admin.')
+  } else if (activeCompanies.length === 1) {
+    company = activeCompanies[0].company
+  }
+
   return {
-    user: userInformation(existed), token: ''
+    user: userInformation(existed, company), token: await generateUserToken({
+      userId: existed.id, companyId: company?.id || 0
+    })
   }
 }
 

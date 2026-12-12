@@ -12,7 +12,7 @@ export const validate = (schema) => async (req, res, next) => {
     );
 
     // Replace req properties with validated & type-coerced values
-    req.body = validated.body;
+    req.body = validated;
     return next();
   } catch (err) {
     throw new ApiError(err.message, err.inner.map((e) => ({

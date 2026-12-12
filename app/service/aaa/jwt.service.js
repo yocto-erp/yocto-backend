@@ -1,12 +1,12 @@
 import fs from "fs";
 import jwt from "jsonwebtoken";
-import path from "path";
-import {uuidv4} from '../../util/string.util';
+import {uuidv4} from '../../util/string.util.js';
 
 
 const privateKeyPath = process.env.PRIVATE_KEY_PATH;
 
 export const JWT_SECRET = fs.readFileSync(privateKeyPath, "utf-8");
+
 const ALGO = "RS256";
 export const getJWTExpiredToken = async () => {
   return Number(

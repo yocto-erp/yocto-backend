@@ -84,7 +84,7 @@ function createLoggerOptions(loggerName, opts = {}) {
     );
   }
 
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV !== "production") {
     rs.transports.push(
       new winston.transports.Console({
         level: "debug",
