@@ -5,7 +5,7 @@ import {generateUserToken} from "../jwt.service.js";
 import {userInformation} from "./auth.common.js";
 import {USER_INVITE_STATUS} from "../../../db/models/user/user-company.js";
 
-export const emailLogin = async ({email, password}) => {
+export const emailLogin = async ({email, password, lastCompanyId}) => {
   const existed = await db.User.findOne({
     where: {
       email
@@ -32,6 +32,12 @@ export const emailLogin = async ({email, password}) => {
     throw badRequest('username', 'User not belong or own any company, please contact admin.')
   } else if (activeCompanies.length === 1) {
     company = activeCompanies[0].company
+  } else {
+    for (let i = 0; i < activeCompanies.length; i += 1) {
+      if (activeCompanies[i].companyId === Number(lastCompanyId)) {
+        company = activeCompanies[i].company;
+      }
+    }
   }
 
   return {

@@ -3,7 +3,6 @@ import {successResponse} from "../../util/response.util.js";
 import {appLog} from "../../config/winston.js";
 import {API_URL} from "../constant.js";
 import {validate} from "../../middleware/validate.js";
-import {emailLogin} from "../../service/aaa/auth/auth-email.service.js";
 import {jwtMiddleware} from "../../service/aaa/passport.service.js";
 import {companySelectionSchema} from "../../middleware/validation/company-selection.schema.js";
 import {getListActiveCompany, selectCompany} from "../../service/user/company/company-selection.service.js";
