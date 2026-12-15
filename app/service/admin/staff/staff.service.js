@@ -1,4 +1,7 @@
 import db from "../../../db/index.js";
+import {badRequest} from "../../../error/ApiError.js";
+import yup from "yup";
+import {phoneNumber} from "../../../util/yup.util.js";
 
 export const listStaff = async (user, paging) => {
   return db.Staff.findAndCountAll({
@@ -49,5 +52,30 @@ export const createStaff = async (user, form) => {
   } catch (e) {
     await transaction.rollback();
     throw e;
+  }
+}
+
+export const getStaff = async (user, id) => {
+  const existed = await db.Staff.findOne({
+    where: {
+      id,
+      companyId: user.companyId
+    },
+    include: [
+      {model: db.Person, as: 'person'}
+    ]
+  })
+  if (!existed) {
+    throw badRequest('staff', 'Not found')
+  }
+  return {
+    fullName: existed.person.fullName,
+    gender: existed.person.sex,
+    gsm: existed.person.gsm,
+    email: existed.person.email,
+    birthday: existed.person.birthday,
+    status: existed.status,
+    workingType: existed.workingType,
+    salary: existed.salary
   }
 }

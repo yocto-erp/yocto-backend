@@ -10,7 +10,7 @@ export default class Person extends Model {
         gsm: {type: DataTypes.STRING(20)},
         email: {type: DataTypes.STRING(150)},
         address: {type: DataTypes.STRING(250)},
-        birthday: {type: DataTypes.DATE},
+        birthday: {type: DataTypes.DATEONLY},
         sex: {type: DataTypes.TINYINT},
         createdById: {type: DataTypes.INTEGER},
         createdDate: {type: DataTypes.DATE},
