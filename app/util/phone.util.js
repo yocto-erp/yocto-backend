@@ -1,6 +1,7 @@
-import { PhoneNumberUtil } from 'google-libphonenumber';
-import { hasText } from './string.util';
+import libphonenumber from 'google-libphonenumber';
+import {hasText} from './string.util.js';
 
+const {PhoneNumberUtil} = libphonenumber
 const phoneUtil = PhoneNumberUtil.getInstance();
 const DEFAULT_COUNTRY = 'VN';
 
