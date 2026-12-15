@@ -20,6 +20,7 @@ export const toPublicCompany = company => ({
 export const userInformation = (user, company) => {
   const rs = toPublicUser(user)
   if (company) {
+    rs.companyId = company.id;
     rs.company = toPublicCompany(company)
   }
   return rs;
