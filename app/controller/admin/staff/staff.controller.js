@@ -1,7 +1,7 @@
 import express from "express";
 import {ADMIN_URL} from "../constant.js";
 import {userCompanyValid} from "../../../middleware/permission.middleware.js";
-import {createStaff, getStaff, listStaff} from "../../../service/admin/staff/staff.service.js";
+import {createStaff, deleteStaff, getStaff, listStaff} from "../../../service/admin/staff/staff.service.js";
 import {pagingParse} from "../../../middleware/paging.middleware.js";
 import {successResponse} from "../../../util/response.util.js";
 import {validate} from "../../../middleware/validate.js";
@@ -23,6 +23,10 @@ router.post("/", validate(staffFormSchema), (req, res, next) => {
 
 router.get("/:id", (req, res, next) => {
   return getStaff(req.user, req.params.id).then(t => successResponse(res, t)).catch(next)
+})
+
+router.delete("/:id", (req, res, next) => {
+  return deleteStaff(req.user, req.params.id).then(t => successResponse(res, t)).catch(next)
 })
 
 export function initAdminStaffController(app) {

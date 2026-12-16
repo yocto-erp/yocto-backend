@@ -17,11 +17,14 @@ export const toPublicCompany = company => ({
   remark: company.remark || ''
 })
 
-export const userInformation = (user, company) => {
+export const userInformation = async (user, company, groupId=null) => {
   const rs = toPublicUser(user)
   if (company) {
     rs.companyId = company.id;
     rs.company = toPublicCompany(company)
+    if(groupId){
+      rs.permissions = await buildGroupPermission(groupId)
+    }
   }
   return rs;
 }

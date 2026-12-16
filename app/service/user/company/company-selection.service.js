@@ -34,9 +34,9 @@ export const selectCompany = async (user, {id}) => {
   if (!existed) {
     throw badRequest('company', 'Invalid company')
   }
-  const {company} = existed;
+  const {company, groupId} = existed;
   return {
-    user: userInformation(user, company), token: await generateUserToken({
+    user: await userInformation(user, company, groupId), token: await generateUserToken({
       userId: user.id, companyId: company.id
     })
   }

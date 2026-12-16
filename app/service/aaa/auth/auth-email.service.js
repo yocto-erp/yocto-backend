@@ -19,6 +19,7 @@ export const emailLogin = async ({email, password, lastCompanyId}) => {
   }
 
   let company = null;
+  let groupId = null;
   const activeCompanies = await db.UserCompany.findAll({
     where: {
       userId: existed.id,
@@ -31,17 +32,19 @@ export const emailLogin = async ({email, password, lastCompanyId}) => {
   if (activeCompanies.length === 0) {
     throw badRequest('username', 'User not belong or own any company, please contact admin.')
   } else if (activeCompanies.length === 1) {
-    company = activeCompanies[0].company
+    company = activeCompanies[0].company;
+    groupId = activeCompanies[0].groupId;
   } else {
     for (let i = 0; i < activeCompanies.length; i += 1) {
       if (activeCompanies[i].companyId === Number(lastCompanyId)) {
         company = activeCompanies[i].company;
+        groupId = activeCompanies[i].groupId;
       }
     }
   }
 
   return {
-    user: userInformation(existed, company), token: await generateUserToken({
+    user: await userInformation(existed, company, groupId), token: await generateUserToken({
       userId: existed.id, companyId: company?.id || 0
     })
   }

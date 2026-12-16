@@ -80,3 +80,30 @@ export const getStaff = async (user, id) => {
     salary: existed.salary
   }
 }
+
+export const deleteStaff = async (user, id) => {
+  const existed = await db.Staff.findOne({
+    where: {
+      id
+      , companyId: user.companyId
+    }
+  })
+  if (!existed) {
+    throw badRequest('staff', "not found staff")
+  }
+  const transaction = await db.sequelize.transaction();
+  try {
+    await db.Person.destroy({
+      where: {
+        id: existed.personId
+      },
+      transaction
+    })
+    await existed.destroy({transaction})
+    await transaction.commit();
+    return existed;
+  } catch (e) {
+    await transaction.rollback();
+    throw e;
+  }
+}
