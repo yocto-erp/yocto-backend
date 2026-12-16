@@ -1,13 +1,14 @@
 import db from "../../../db/index.js";
 import {badRequest} from "../../../error/ApiError.js";
-import yup from "yup";
-import {phoneNumber} from "../../../util/yup.util.js";
 
 export const listStaff = async (user, paging) => {
   return db.Staff.findAndCountAll({
     where: {
       companyId: user.companyId
     },
+    include: [{
+      model: db.Person, as: 'person'
+    }],
     ...paging
   })
 }
